@@ -531,7 +531,7 @@ haze_media_backend_ready (TpSvcMediaSessionHandler *iface,
 
 static void
 haze_media_backend_error (TpSvcMediaSessionHandler *iface,
-                          guint errno,
+                          guint err_no,
                           const gchar *message,
                           DBusGMethodInvocation *context)
 {
@@ -561,7 +561,7 @@ haze_media_backend_error (TpSvcMediaSessionHandler *iface,
     }
 
   DEBUG ("Media.SessionHandler::Error called, error %u (%s) -- "
-      "emitting error on each stream", errno, message);
+      "emitting error on each stream", err_no, message);
 
   purple_media_end (priv->media, NULL, NULL);
 
@@ -579,7 +579,7 @@ haze_media_backend_error (TpSvcMediaSessionHandler *iface,
     {
       HazeMediaStream *stream = g_ptr_array_index (tmp, i);
 
-      haze_media_stream_error (stream, errno, message, NULL);
+      haze_media_stream_error (stream, err_no, message, NULL);
     }
 
   g_ptr_array_free (tmp, TRUE);

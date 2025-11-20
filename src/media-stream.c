@@ -849,14 +849,14 @@ haze_media_stream_error (HazeMediaStream *self,
  */
 static void
 haze_media_stream_error_async (TpSvcMediaStreamHandler *iface,
-                               guint errno,
+                               guint err_no,
                                const gchar *message,
                                DBusGMethodInvocation *context)
 {
   HazeMediaStream *self = HAZE_MEDIA_STREAM (iface);
   GError *error = NULL;
 
-  if (haze_media_stream_error (self, errno, message, &error))
+  if (haze_media_stream_error (self, err_no, message, &error))
     {
       tp_svc_media_stream_handler_return_from_error (context);
     }
